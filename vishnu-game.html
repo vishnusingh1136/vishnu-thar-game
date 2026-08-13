@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<title>VISHNU THAR DRIVE</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#111;
+    font-family:Arial,sans-serif;
+    touch-action:none;
+}
+
+canvas{
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+
+/* =========================
+   VISHNU LOGO
+========================= */
+
+#title{
+    position:fixed;
+    z-index:50;
+    top:5px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    white-space:nowrap;
+    pointer-events:none;
+    font-family:Impact,"Arial Black",Arial,sans-serif;
+}
+
+#title span{
+    display:block;
+    font-size:34px;
+    letter-spacing:7px;
+    color:white;
+
+    -webkit-text-stroke:1.5px #00eaff;
+
+    text-shadow:
+    0 2px 0 #006d91,
+    0 4px 0 #004d68,
+    0 0 8px #00eaff,
+    0 0 20px #00d9ff,
+    0 0 35px #008cff;
+
+    animation:glow 1.5s infinite alternate;
+}
+
+#title small{
+    display:block;
+    color:#ffd700;
+    font-size:10px;
+    letter-spacing:5px;
+}
+
+@keyframes glow{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.06);
+    }
+}
+
+
+/* =========================
+   HUD
+========================= */
+
+#hud{
+    position:fixed;
+    z-index:40;
+    top:65px;
+    left:8px;
+
+    padding:8px 12px;
+
+    color:white;
+
+    background:rgba(0,0,0,.72);
+
+    border-radius:13px;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    backdrop-filter:blur(5px);
+}
+
+.coinText{
+    color:#ffd700;
+    font-weight:bold;
+}
+
+.diamondText{
+    color:#00eaff;
+    font-weight:bold;
+}
+
+.starText{
+    color:#ffe600;
+    font-weight:bold;
+}
+
+.hitText{
+    color:#ff5555;
+    font-weight:bold;
+}
+
+.magnetText{
+    color:#ff45e9;
+    font-weight:bold;
+}
+
+
+/* =========================
+   NITRO
+========================= */
+
+#nitroBar{
+    position:fixed;
+    z-index:40;
+
+    top:15px;
+    right:10px;
+
+    width:100px;
+    height:10px;
+
+    background:#0008;
+
+    border:1px solid white;
+
+    border-radius:10px;
+
+    overflow:hidden;
+}
+
+#nitroFill{
+    width:100%;
+    height:100%;
+
+    background:#00eaff;
+
+    box-shadow:0 0 10px #00eaff;
+}
+
+
+/* =========================
+   MAGNET BAR
+========================= */
+
+#magnetBar{
+
+    display:none;
+
+    position:fixed;
+
+    z-index:40;
+
+    top:30px;
+    right:10px;
+
+    width:100px;
+    height:7px;
+
+    background:#0008;
+
+    border:1px solid #ff45e9;
+
+    border-radius:10px;
+
+    overflow:hidden;
+}
+
+#magnetFill{
+
+    width:100%;
+    height:100%;
+
+    background:#ff45e9;
+
+    box-shadow:
+    0 0 10px #ff45e9;
+}
+
+
+/* =========================
+   START / RESTART
+========================= */
+
+#start,
+#restart{
+
+    position:fixed;
+
+    z-index:100;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    padding:17px 35px;
+
+    border:0;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #006cff,
+        #00d9ff
+    );
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 0 25px #00aaff;
+}
+
+#restart{
+    display:none;
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+#gameOver{
+
+    display:none;
+
+    position:fixed;
+
+    z-index:99;
+
+    top:34%;
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    text-align:center;
+
+    color:white;
+
+    font-weight:bold;
+
+    white-space:nowrap;
+}
+
+#gameOver h1{
+
+    color:#ff3030;
+
+    font-size:42px;
+
+    text-shadow:
+    0 0 20px red;
+}
+
+#gameOver p{
+    margin-top:8px;
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.control{
+
+    position:fixed;
+
+    z-index:60;
+
+    bottom:18px;
+
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+
+    border:
+    2px solid
+    rgba(255,255,255,.5);
+
+    color:white;
+
+    font-size:10px;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 3px 12px #0008;
+}
+
+#horn{
+    left:10px;
+    background:#9a5500;
+}
+
+#light{
+    left:82px;
+    background:#555;
+}
+
+#nitro{
+    right:10px;
+    background:#075e9d;
+}
+
+
+/* =========================
+   GARAGE
+========================= */
+
+#garage{
+
+    position:fixed;
+
+    z-index:60;
+
+    bottom:95px;
+    right:10px;
+
+    padding:10px 16px;
+
+    border:0;
+
+    border-radius:22px;
+
+    background:#841fff;
+
+    color:white;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 0 15px #841fff;
+}
+
+
+/* =========================
+   GARAGE PANEL
+========================= */
+
+#garagePanel{
+
+    display:none;
+
+    position:fixed;
+
+    z-index:200;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    width:86%;
+
+    max-width:360px;
+
+    padding:20px;
+
+    background:#10101c;
+
+    color:white;
+
+    border-radius:20px;
+
+    text-align:center;
+}
+
+.carOption{
+
+    margin-top:12px;
+
+    padding:13px;
+
+    background:#29293a;
+
+    border-radius:12px;
+}
+
+#closeGarage{
+
+    margin-top:15px;
+
+    padding:10px 22px;
+
+    border:0;
+
+    border-radius:20px;
+
+    background:#ff4040;
+
+    color:white;
+}
+
+
+/* =========================
+   COIN POPUP
+========================= */
+
+#coinPopup{
+
+    position:fixed;
+
+    z-index:80;
+
+    left:50%;
+    top:55%;
+
+    transform:
+    translate(-50%,0);
+
+    color:#ffd700;
+
+    font-size:25px;
+
+    font-weight:900;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    text-shadow:
+    0 0 8px #ff9800,
+    0 0 20px #ffd700;
+}
+
+.coinAnimation{
+
+    animation:
+    coinPop .8s forwards;
+}
+
+@keyframes coinPop{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+        translate(-50%,20px)
+        scale(.5);
+    }
+
+    20%{
+
+        opacity:1;
+
+        transform:
+        translate(-50%,0)
+        scale(1.3);
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+        translate(-50%,-80px)
+        scale(1);
+    }
+}
+
+
+/* =========================
+   MAGNET POPUP
+========================= */
+
+#magnetPopup{
+
+    position:fixed;
+
+    z-index:80;
+
+    left:50%;
+    top:40%;
+
+    transform:
+    translate(-50%,-50%);
+
+    color:#ff45e9;
+
+    font-size:25px;
+
+    font-weight:900;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    text-shadow:
+    0 0 10px #ff45e9,
+    0 0 25px #ff00d4;
+}
+
+.magnetAnimation{
+
+    animation:
+    magnetPop 1.1s forwards;
+}
+
+@keyframes magnetPop{
+
+    0%{
+        opacity:0;
+        transform:
+        translate(-50%,-20px)
+        scale:.5;
+    }
+
+    25%{
+        opacity:1;
+        transform:
+        translate(-50%,-50%)
+        scale:1.25;
+    }
+
+    100%{
+        opacity:0;
+        transform:
+        translate(-50%,-100px)
+        scale:1;
+    }
+}
+
+
+@media(max-width:500px){
+
+    #title span{
+        font-size:28px;
+        letter-spacing:5px;
+    }
+
+    #title small{
+        font-size:8px;
+    }
+
+    #hud{
+        font-size:12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<canvas id="game"></canvas>
+
+
+<!-- VISHNU -->
+
+<div id="title">
+
+    <span>VISHNU</span>
+
+    <small>THAR DRIVE</small>
+
+</div>
+
+
+<!-- HUD -->
+
+<div id="hud">
+
+    🏆 Score:
+    <span id="score">0</span>
+
+    <br>
+
+    🪙 Coins:
+    <span id="coins"
+    class="coinText">0</span>
+
+    <br>
+
+    💎 Diamonds:
+    <span id="diamonds"
+    class="diamondText">0</span>
+
+    <br>
+
+    ⭐ Stars:
+    <span id="stars"
+    class="starText">0</span>
+
+    <br>
+
+    💥 Hits:
+    <span id="hits"
+    class="hitText">0 / 3</span>
+
+    <br>
+
+    🧲 Magnet:
+    <span id="magnetStatus"
+    class="magnetText">OFF</span>
+
+</div>
+
+
+<!-- NITRO -->
+
+<div id="nitroBar">
+
+    <div id="nitroFill"></div>
+
+</div>
+
+
+<!-- MAGNET BAR -->
+
+<div id="magnetBar">
+
+    <div id="magnetFill"></div>
+
+</div>
+
+
+<!-- START -->
+
+<button id="start">
+    ▶ START GAME
+</button>
+
+
+<!-- GAME OVER -->
+
+<div id="gameOver">
+
+    <h1>
+        GAME OVER
+    </h1>
+
+    <p>
+        3 बार Traffic Car से टक्कर हो गई!
+    </p>
+
+</div>
+
+
+<!-- RESTART -->
+
+<button id="restart">
+    🔄 RESTART
+</button>
+
+
+<!-- POPUPS -->
+
+<div id="coinPopup">
+    +1 🪙 COIN
+</div>
+
+<div id="magnetPopup">
+    🧲 MAGNET ACTIVATED!
+</div>
+
+
+<!-- BUTTONS -->
+
+<button id="horn"
+class="control">
+
+    📢
+    <br>
+    HORN
+
+</button>
+
+
+<button id="light"
+class="control">
+
+    💡
+    <br>
+    LIGHT
+
+</button>
+
+
+<button id="nitro"
+class="control">
+
+    ⚡
+    <br>
+    NITRO
+
+</button>
+
+
+<button id="garage">
+
+    🚗 GARAGE
+
+</button>
+
+
+<!-- GARAGE -->
+
+<div id="garagePanel">
+
+    <h2>
+        🚗 VISHNU GARAGE
+    </h2>
+
+    <p>
+        🪙 Coins:
+        <span id="garageCoins">
+        0
+        </span>
+    </p>
+
+
+    <div
+    class="carOption"
+    id="car1">
+
+        🚙 RED THAR
+
+        <br>
+
+        FREE
+
+    </div>
+
+
+    <div
+    class="carOption"
+    id="car2">
+
+        🚘 BLUE THAR
+
+        <br>
+
+        🪙 20 COINS
+
+    </div>
+
+
+    <div
+    class="carOption"
+    id="car3">
+
+        🏎️ BLACK THAR
+
+        <br>
+
+        🪙 50 COINS
+
+    </div>
+
+
+    <button
+    id="closeGarage">
+
+        CLOSE
+
+    </button>
+
+</div>
+
+
+<script>
+
+
+/* =================================================
+   CANVAS
+================================================= */
+
+const canvas =
+document.getElementById("game");
+
+const ctx =
+canvas.getContext("2d");
+
+let W,H;
+
+function resize(){
+
+    W=
+    canvas.width=
+    window.innerWidth;
+
+    H=
+    canvas.height=
+    window.innerHeight;
+}
+
+resize();
+
+window.addEventListener(
+"resize",
+resize
+);
+
+
+/* =================================================
+   GAME VARIABLES
+================================================= */
+
+let running=false;
+
+let playerLane=1;
+
+let score=0;
+
+let coins=0;
+
+let diamonds=0;
+
+let stars=0;
+
+let hits=0;
+
+const maxHits=3;
+
+let roadOffset=0;
+
+let traffic=[];
+
+let objects=[];
+
+let particles=[];
+
+let lastTime=0;
+
+let headlights=false;
+
+let nitroActive=false;
+
+let nitroPower=100;
+
+let currentCar=0;
+
+
+/* =================================================
+   MAGNET VARIABLES
+================================================= */
+
+let magnetActive=false;
+
+let magnetTime=0;
+
+const magnetDuration=8000;
+
+
+/* =================================================
+   AUDIO
+================================================= */
+
+let audio=null;
+
+function startAudio(){
+
+    if(!audio){
+
+        audio=
+        new(
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+    }
+
+    if(
+        audio.state==="suspended"
+    ){
+
+        audio.resume();
+    }
+}
+
+
+function beep(
+freq,
+duration,
+type="sine"
+){
+
+    startAudio();
+
+    const osc=
+    audio.createOscillator();
+
+    const gain=
+    audio.createGain();
+
+    osc.type=type;
+
+    osc.frequency.value=
+    freq;
+
+    gain.gain.setValueAtTime(
+        .12,
+        audio.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .001,
+        audio.currentTime+
+        duration
+    );
+
+    osc.connect(gain);
+
+    gain.connect(
+        audio.destination
+    );
+
+    osc.start();
+
+    osc.stop(
+        audio.currentTime+
+        duration
+    );
+}
+
+
+/* =================================================
+   START GAME
+================================================= */
+
+document
+.getElementById("start")
+.onclick=function(){
+
+    startAudio();
+
+    running=true;
+
+    score=0;
+
+    coins=0;
+
+    diamonds=0;
+
+    stars=0;
+
+    hits=0;
+
+    playerLane=1;
+
+    traffic=[];
+
+    objects=[];
+
+    particles=[];
+
+    nitroPower=100;
+
+    nitroActive=false;
+
+    magnetActive=false;
+
+    magnetTime=0;
+
+    createObjects();
+
+    this.style.display=
+    "none";
+
+    document
+    .getElementById("gameOver")
+    .style.display=
+    "none";
+
+    document
+    .getElementById("restart")
+    .style.display=
+    "none";
+
+    updateMagnetUI();
+
+    lastTime=
+    performance.now();
+
+    requestAnimationFrame(
+        gameLoop
+    );
+};
+
+
+/* =================================================
+   RESTART
+================================================= */
+
+document
+.getElementById("restart")
+.onclick=function(){
+
+    document
+    .getElementById("start")
+    .click();
+
+};
+
+
+/* =================================================
+   KEYBOARD
+================================================= */
+
+document.addEventListener(
+"keydown",
+function(e){
+
+    if(
+        e.key==="ArrowLeft"
+    ){
+
+        moveLeft();
+
+    }
+
+    if(
+        e.key==="ArrowRight"
+    ){
+
+        moveRight();
+
+    }
+
+    if(
+        e.key.toLowerCase()==="h"
+    ){
+
+        horn();
+
+    }
+
+    if(
+        e.key.toLowerCase()==="l"
+    ){
+
+        toggleLight();
+
+    }
+
+    if(
+        e.code==="Space"
+    ){
+
+        nitro();
+
+        e.preventDefault();
+
+    }
+
+});
+
+
+/* =================================================
+   MOVEMENT
+================================================= */
+
+function moveLeft(){
+
+    if(!running)
+        return;
+
+    if(
+        playerLane>0
+    ){
+
+        playerLane--;
+
+        beep(
+            500,
+            .04
+        );
+    }
+}
+
+
+function moveRight(){
+
+    if(!running)
+        return;
+
+    if(
+        playerLane<2
+    ){
+
+        playerLane++;
+
+        beep(
+            600,
+            .04
+        );
+    }
+}
+
+
+/* =================================================
+   MOBILE SWIPE
+================================================= */
+
+let touchStartX=0;
+
+canvas.addEventListener(
+"touchstart",
+function(e){
+
+    touchStartX=
+    e.changedTouches[0]
+    .clientX;
+
+},
+{
+    passive:false
+});
+
+
+canvas.addEventListener(
+"touchend",
+function(e){
+
+    if(!running)
+        return;
+
+    const endX=
+    e.changedTouches[0]
+    .clientX;
+
+    const diff=
+    endX-touchStartX;
+
+    if(
+        diff<-40
+    ){
+
+        moveLeft();
+
+    }
+
+    if(
+        diff>40
+    ){
+
+        moveRight();
+
+    }
+
+    e.preventDefault();
+
+},
+{
+    passive:false
+});
+
+
+/* =================================================
+   HORN
+================================================= */
+
+function horn(){
+
+    if(!running)
+        return;
+
+    beep(
+        250,
+        .25,
+        "square"
+    );
+
+    setTimeout(
+        function(){
+
+            beep(
+                180,
+                .18,
+                "square"
+            );
+
+        },
+        100
+    );
+}
+
+
+/* =================================================
+   LIGHT
+================================================= */
+
+function toggleLight(){
+
+    if(!running)
+        return;
+
+    headlights=
+    !headlights;
+
+    beep(
+        headlights
+        ?700
+        :300,
+        .08
+    );
+}
+
+
+/* =================================================
+   NITRO
+================================================= */
+
+function nitro(){
+
+    if(!running)
+        return;
+
+    if(
+        nitroPower<10
+    )
+        return;
+
+    nitroActive=true;
+
+    beep(
+        900,
+        .2,
+        "sawtooth"
+    );
+
+    setTimeout(
+        function(){
+
+            nitroActive=false;
+
+        },
+        1500
+    );
+}
+
+
+/* =================================================
+   ROAD
+================================================= */
+
+function drawRoad(){
+
+    let sky=
+    ctx.createLinearGradient(
+        0,
+        0,
+        0,
+        H
+    );
+
+    sky.addColorStop(
+        0,
+        "#158ec2"
+    );
+
+    sky.addColorStop(
+        .45,
+        "#8bd9e8"
+    );
+
+    sky.addColorStop(
+        .46,
+        "#4c9b45"
+    );
+
+    sky.addColorStop(
+        1,
+        "#17602a"
+    );
+
+    ctx.fillStyle=sky;
+
+    ctx.fillRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+
+    let top=
+    H*.30;
+
+    let topWidth=
+    W*.18;
+
+    let bottomWidth=
+    W*.90;
+
+
+    ctx.fillStyle=
+    "#36393d";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        W/2-topWidth/2,
+        top
+    );
+
+    ctx.lineTo(
+        W/2+topWidth/2,
+        top
+    );
+
+    ctx.lineTo(
+        W/2+bottomWidth/2,
+        H
+    );
+
+    ctx.lineTo(
+        W/2-bottomWidth/2,
+        H
+    );
+
+    ctx.closePath();
+
+    ctx.fill();
+
+
+    ctx.strokeStyle=
+    "#fff";
+
+    ctx.lineWidth=4;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        W/2-topWidth/2,
+        top
+    );
+
+    ctx.lineTo(
+        W/2-bottomWidth/2,
+        H
+    );
+
+    ctx.moveTo(
+        W/2+topWidth/2,
+        top
+    );
+
+    ctx.lineTo(
+        W/2+bottomWidth/2,
+        H
+    );
+
+    ctx.stroke();
+
+
+    for(
+        let i=0;
+        i<16;
+        i++
+    ){
+
+        let p=
+        (
+            i*90+
+            roadOffset
+        )%1200/1200;
+
+        let y=
+        top+
+        p*(H-top);
+
+        let width=
+        topWidth+
+        (bottomWidth-topWidth)*p;
+
+        let laneWidth=
+        width/3;
+
+        ctx.strokeStyle=
+        "#f7dc36";
+
+        ctx.lineWidth=
+        2+p*4;
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            W/2-laneWidth,
+            y
+        );
+
+        ctx.lineTo(
+            W/2-laneWidth,
+            y+35
+        );
+
+        ctx.moveTo(
+            W/2+laneWidth,
+            y
+        );
+
+        ctx.lineTo(
+            W/2+laneWidth,
+            y+35
+        );
+
+        ctx.stroke();
+    }
+}
+
+
+/* =================================================
+   LANE POSITION
+================================================= */
+
+function getLaneX(
+lane,
+y
+){
+
+    let top=
+    H*.30;
+
+    let p=
+    (y-top)/
+    (H-top);
+
+    p=
+    Math.max(
+        0,
+        Math.min(
+            1,
+            p
+        )
+    );
+
+    let topWidth=
+    W*.18;
+
+    let bottomWidth=
+    W*.90;
+
+    let roadWidth=
+    topWidth+
+    (bottomWidth-topWidth)*p;
+
+    let laneWidth=
+    roadWidth/3;
+
+    return(
+        W/2-
+        roadWidth/2+
+        laneWidth*lane+
+        laneWidth/2
+    );
+}
+
+
+/* =================================================
+   THAR
+================================================= */
+
+function drawThar(){
+
+    let width=
+    Math.min(
+        130,
+        W*.27
+    );
+
+    let height=
+    width*1.35;
+
+    let x=
+    getLaneX(
+        playerLane,
+        H
+    )-
+    width/2;
+
+    let y=
+    H-height-25;
+
+
+    ctx.fillStyle=
+    "rgba(0,0,0,.45)";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        x+width/2,
+        y+height+8,
+        width*.65,
+        10,
+        0,
+        0,
+        Math.PI*2
+    );
+
+    ctx.fill();
+
+
+    let carColor=
+    "#c62818";
+
+    if(
+        currentCar===1
+    )
+        carColor="#1266d4";
+
+    if(
+        currentCar===2
+    )
+        carColor="#151515";
+
+
+    ctx.fillStyle=
+    carColor;
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        x,
+        y,
+        width,
+        height,
+        18
+    );
+
+    ctx.fill();
+
+
+    ctx.fillStyle=
+    "#202020";
+
+    ctx.fillRect(
+        x+width*.12,
+        y+height*.83,
+        width*.76,
+        height*.08
+    );
+
+
+    ctx.fillStyle=
+    "#111";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        x+width*.15,
+        y+height*.32
+    );
+
+    ctx.lineTo(
+        x+width*.23,
+        y+height*.05
+    );
+
+    ctx.lineTo(
+        x+width*.77,
+        y+height*.05
+    );
+
+    ctx.lineTo(
+        x+width*.85,
+        y+height*.32
+    );
+
+    ctx.closePath();
+
+    ctx.fill();
+
+
+    ctx.fillStyle=
+    "#173f52";
+
+    ctx.fillRect(
+        x+width*.27,
+        y+height*.11,
+        width*.46,
+        height*.17
+    );
+
+
+    ctx.fillStyle=
+    "#090909";
+
+    ctx.fillRect(
+        x+width*.28,
+        y+height*.55,
+        width*.44,
+        height*.13
+    );
+
+
+    ctx.fillStyle=
+    headlights
+    ?"#fff"
+    :"#fff0a0";
+
+
+    if(headlights){
+
+        ctx.shadowColor=
+        "#fff";
+
+        ctx.shadowBlur=25;
+    }
+
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x+width*.18,
+        y+height*.43,
+        width*.07,
+        0,
+        Math.PI*2
+    );
+
+    ctx.fill();
+
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x+width*.82,
+        y+height*.43,
+        width*.07,
+        0,
+        Math.PI*2
+    );
+
+    ctx.fill();
+
+    ctx.shadowBlur=0;
+
+
+    ctx.fillStyle=
+    "#050505";
+
+    ctx.fillRect(
+        x-width*.04,
+        y+height*.25,
+        width*.16,
+        height*.25
+    );
+
+    ctx.fillRect(
+        x+width*.88,
+        y+height*.25,
+        width*.16,
+        height*.25
+    );
+
+    ctx.fillRect(
+        x-width*.04,
+        y+height*.70,
+        width*.16,
+        height*.20
+    );
+
+    ctx.fillRect(
+        x+width*.88,
+        y+height*.70,
+        width*.16,
+        height*.20
+    );
+
+
+    ctx.fillStyle=
+    "#fff";
+
+    ctx.font=
+    "bold 12px Arial";
+
+    ctx.textAlign=
+    "center";
+
+    ctx.fillText(
+        "VISHNU",
+        x+width/2,
+        y+height*.78
+    );
+
+
+    /* MAGNET GLOW */
+
+    if(
+        magnetActive
+    ){
+
+        ctx.strokeStyle=
+        "#ff45e9";
+
+        ctx.lineWidth=3;
+
+        ctx.shadowColor=
+        "#ff45e9";
+
+        ctx.shadowBlur=25;
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            x+width/2,
+            y+height/2,
+            width*.65,
+            height*.65,
+            0,
+            0,
+            Math.PI*2
+        );
+
+        ctx.stroke();
+
+        ctx.shadowBlur=0;
+    }
+
+
+    /* NITRO */
+
+    if(
+        nitroActive
+    ){
+
+        ctx.fillStyle=
+        "#00eaff";
+
+        ctx.shadowColor=
+        "#00eaff";
+
+        ctx.shadowBlur=20;
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            x+width*.40,
+            y+height
+        );
+
+        ctx.lineTo(
+            x+width*.50,
+            y+height+35
+        );
+
+        ctx.lineTo(
+            x+width*.60,
+            y+height
+        );
+
+        ctx.closePath();
+
+        ctx.fill();
+
+        ctx.shadowBlur=0;
+    }
+}
+
+
+/* =================================================
+   TRAFFIC
+================================================= */
+
+function createTraffic(){
+
+    if(
+        traffic.length>=1
+    )
+        return;
+
+
+    traffic.push({
+
+        lane:
+        Math.floor(
+            Math.random()*3
+        ),
+
+        y:
+        H*.30-100,
+
+        speed:
+        1+
+        Math.random(),
+
+        color:
+        [
+            "#1769d1",
+            "#d62b2b",
+            "#eeeeee"
+        ][
+            Math.floor(
+                Math.random()*3
+            )
+        ],
+
+        hit:false
+    });
+}
+
+
+function updateTraffic(delta){
+
+    if(
+        traffic.length===0 &&
+        Math.random()<.010
+    ){
+
+        createTraffic();
+    }
+
+
+    for(
+        let i=
+        traffic.length-1;
+
+        i>=0;
+
+        i--
+    ){
+
+        let car=
+        traffic[i];
+
+        car.y+=
+        car.speed*
+        delta*.30;
+
+
+        if(
+            car.y>
+            H+150
+        ){
+
+            traffic.splice(
+                i,
+                1
+            );
+        }
+    }
+}
+
+
+function drawTrafficCar(car){
+
+    let y=
+    car.y;
+
+    let p=
+    (y-H*.30)/
+    (H*.70);
+
+    p=
+    Math.max(
+        0,
+        Math.min(
+            1,
+            p
+        )
+    );
+
+    let width=
+    20+p*65;
+
+    let height=
+    width*1.35;
+
+    let x=
+    getLaneX(
+        car.lane,
+        y
+    )-
+    width/2;
+
+
+    ctx.fillStyle=
+    "rgba(0,0,0,.4)";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        x+width/2,
+        y+7,
+        width*.65,
+        7,
+        0,
+        0,
+        Math.PI*2
+    );
+
+    ctx.fill();
+
+
+    ctx.fillStyle=
+    car.color;
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        x,
+        y-height,
+        width,
+        height,
+        10
+    );
+
+    ctx.fill();
+
+
+    ctx.fillStyle=
+    "#123443";
+
+    ctx.fillRect(
+        x+width*.25,
+        y-height*.68,
+        width*.50,
+        height*.20
+    );
+
+
+    ctx.fillStyle=
+    "#ff2020";
+
+    ctx.fillRect(
+        x+width*.10,
+        y-height*.20,
+        width*.18,
+        4
+    );
+
+    ctx.fillRect(
+        x+width*.72,
+        y-height*.20,
+        width*.18,
+        4
+    );
+}
+
+
+/* =================================================
+   CREATE OBJECTS
+================================================= */
+
+function createObjects(){
+
+    objects=[];
+
+
+    /* COINS */
+
+    for(
+        let i=0;
+        i<12;
+        i++
+    ){
+
+        objects.push({
+
+            type:"coin",
+
+            lane:i%3,
+
+            y:
+            H*.30+
+            70+
+            i*115,
+
+            spin:
+            Math.random()*6
+        });
+    }
+
+
+    /* DIAMONDS */
+
+    for(
+        let i=0;
+        i<6;
+        i++
+    ){
+
+        objects.push({
+
+            type:"diamond",
+
+            lane:i%3,
+
+            y:
+            H*.30+
+            300+
+            i*450
+        });
+    }
+
+
+    /* STARS */
+
+    for(
+        let i=0;
+        i<6;
+        i++
+    ){
+
+        objects.push({
+
+            type:"star",
+
+            lane:
+            (i+1)%3,
+
+            y:
+            H*.30+
+            500+
+            i*500
+        });
+    }
+
+
+    /* MAGNETS */
+
+    for(
+        let i=0;
+        i<4;
+        i++
+    ){
+
+        objects.push({
+
+            type:"magnet",
+
+            lane:
+            i%3,
+
+            y:
+            H*.30+
+            900+
+            i*1000,
+
+            rotation:0
+        });
+    }
+}
+
+
+/* =================================================
+   COIN
+================================================= */
+
+function drawCoin(
+x,
+y,
+size,
+rotation
+){
+
+    ctx.save();
+
+    ctx.translate(
+        x,
+        y
+    );
+
+    let sx=
+    Math.abs(
+        Math.cos(rotation)
+    );
+
+    sx=
+    Math.max(
+        .18,
+        sx
+    );
+
+    ctx.scale(
+        sx,
+        1
+    );
+
+
+    ctx.shadowColor=
+    "#ffd000";
+
+    ctx.shadowBlur=25;
+
+
+    ctx.fillStyle=
+    "#a96a00";
+
+    ctx.beginPath();
+
+    ctx.arc(
+        0,
+        0,
+        size+5,
+        0,
+        Math.PI*2
+    );
+
+    ctx.fill();
+
+
+    let gradient=
+    ctx.createRadialGradient(
+        -size*.3,
+        -size*.3,
+        1,
+        0,
+        0,
+        size
+    );
+
+    gradient.addColorStop(
+        0,
+        "#fff9a0"
+    );
+
+    gradient.addColorStop(
+        .3,
+        "#ffd700"
+    );
+
+    gradient.addColorStop(
+        .75,
+        "#f5a900"
+    );
+
+    gradient.addColorStop(
+        1,
+        "#b86a00"
+    );
+
+    ctx.fillStyle=
+    gradient;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        0,
+        0,
+        size,
+        0,
+        Math.PI*2
+    );
+
+    ctx.fill();
+
+    ctx.shadowBlur=0;
+
+
+    ctx.fillStyle=
+    "#995c00";
+
+    ctx.font=
+    "bold "+
+    Math.max(
+        10,
+        size
+    )+
+    "px Arial";
+
+    ctx.textAlign=
+    "center";
+
+    ctx.textBaseline=
+    "middle";
+
+    ctx.fillText(
+        "₹",
+        0,
+        1
+    );
+
+    ctx.restore();
+}
+
+
+/* =================================================
+   OBJECT DRAW
+================================================= */
+
+function drawObject(
+obj,
+delta
+){
+
+    let y=
+    obj.y;
+
+    let p=
+    (y-H*.30)/
+    (H*.70);
+
+    p=
+    Math.max(
+        0,
+        Math.min(
+            1,
+            p
+        )
+    );
+
+    let size=
+    8+p*25;
+
+    let x=
+    getLaneX(
+        obj.lane,
+        y
+    );
+
+
+    /* COIN */
+
+    if(
+        obj.type==="coin"
+    ){
+
+        obj.spin+=
+        delta*.008;
+
+        drawCoin(
+            x,
+            y,
+            size,
+            obj.spin
+        );
+    }
+
+
+    /* DIAMOND */
+
+    if(
+        obj.type==="diamond"
+    ){
+
+        ctx.save();
+
+        ctx.fillStyle=
+        "#00e5ff";
+
+        ctx.shadowColor=
+        "#00e5ff";
+
+        ctx.shadowBlur=22;
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            x,
+            y-size
+        );
+
+        ctx.lineTo(
+            x+size*.7,
+            y
+        );
+
+        ctx.lineTo(
+            x,
+            y+size
+        );
+
+        ctx.lineTo(
+            x-size*.7,
+            y
+        );
+
+        ctx.closePath();
+
+        ctx.fill();
+
+        ctx.restore();
+    }
+
+
+    /* STAR */
+
+    if(
+        obj.type==="star"
+    ){
+
+        ctx.save();
+
+        ctx.fillStyle=
+        "#ffe000";
+
+        ctx.shadowColor=
+        "#ffe000";
+
+        ctx.shadowBlur=20;
+
+        ctx.beginPath();
+
+        for(
+            let i=0;
+            i<10;
+            i++
+        ){
+
+            let angle=
+            -Math.PI/2+
+            i*Math.PI/5;
+
+            let radius=
+            i%2===0
+            ?size
+            :size*.45;
+
+            let px=
+            x+
+            Math.cos(angle)*
+            radius;
+
+            let py=
+            y+
+            Math.sin(angle)*
+            radius;
+
+            if(i===0){
+
+                ctx.moveTo(
+                    px,
+                    py
+                );
+
+            }
+            else{
+
+                ctx.lineTo(
+                    px,
+                    py
+                );
+            }
+        }
+
+        ctx.closePath();
+
+        ctx.fill();
+
+        ctx.restore();
+    }
+
+
+    /* MAGNET */
+
+    if(
+        obj.type==="magnet"
+    ){
+
+        obj.rotation+=
+        delta*.005;
+
+        ctx.save();
+
+        ctx.translate(
+            x,
+            y
+        );
+
+        ctx.rotate(
+            Math.sin(
+                obj.rotation
+            )*.2
+        );
+
+        ctx.shadowColor=
+        "#ff45e9";
+
+        ctx.shadowBlur=25;
+
+        ctx.lineWidth=
+        Math.max(
+            5,
+            size*.35
+        );
+
+        ctx.strokeStyle=
+        "#ff45e9";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            0,
+            0,
+            size,
+            0,
+            Math.PI,
+            false
+        );
+
+        ctx.stroke();
+
+
+        ctx.strokeStyle=
+        "#ff5555";
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            -size,
+            0
+        );
+
+        ctx.lineTo(
+            -size,
+            -size*.65
+        );
+
+        ctx.moveTo(
+            size,
+            0
+        );
+
+        ctx.lineTo(
+            size,
+            -size*.65
+        );
+
+        ctx.stroke();
+
+
+        ctx.fillStyle=
+        "#fff";
+
+        ctx.font=
+        "bold "+
+        Math.max(
+            9,
+            size*.7
+        )+
+        "px Arial";
+
+        ctx.textAlign=
+        "center";
+
+        ctx.fillText(
+            "🧲",
+            0,
+            size*.25
+        );
+
+        ctx.restore();
+    }
+}
+
+
+/* =================================================
+   UPDATE OBJECTS
+================================================= */
+
+function updateObjects(delta){
+
+    let speed=
+    delta*.30;
+
+    if(
+        nitroActive
+    ){
+
+        speed*=1.5;
+    }
+
+
+    for(
+        let obj of objects
+    ){
+
+        obj.y+=speed;
+
+
+        if(
+            obj.y>
+            H+100
+        ){
+
+            obj.y=
+            -100-
+            Math.random()*350;
+
+            obj.lane=
+            Math.floor(
+                Math.random()*3
+            );
+        }
+    }
+}
+
+
+/* =================================================
+   MAGNET
+================================================= */
+
+function activateMagnet(){
+
+    magnetActive=true;
+
+    magnetTime=
+    magnetDuration;
+
+    updateMagnetUI();
+
+    showMagnetPopup();
+
+    beep(
+        700,
+        .12
+    );
+
+    setTimeout(
+        function(){
+
+            beep(
+                1100,
+                .12
+            );
+
+        },
+        120
+    );
+}
+
+
+function updateMagnet(delta){
+
+    if(
+        !magnetActive
+    )
+        return;
+
+
+    magnetTime-=delta;
+
+
+    if(
+        magnetTime<=0
+    ){
+
+        magnetTime=0;
+
+        magnetActive=false;
+
+        updateMagnetUI();
+
+        return;
+    }
+
+
+    updateMagnetUI();
+
+
+    /*
+       Magnet effect:
+       सभी nearby coins
+       Thar की तरफ खिंचेंगे
+    */
+
+    let playerY=
+    H-120;
+
+    let playerX=
+    getLaneX(
+        playerLane,
+        H
+    );
+
+
+    for(
+        let obj of objects
+    ){
+
+        if(
+            obj.type!=="coin"
+        )
+            continue;
+
+
+        let x=
+        getLaneX(
+            obj.lane,
+            obj.y
+        );
+
+        let distance=
+        Math.sqrt(
+            (x-playerX)*
+            (x-playerX)+
+            (obj.y-playerY)*
+            (obj.y-playerY)
+        );
+
+
+        if(
+            distance<260
+        ){
+
+            /*
+               coin धीरे-धीरे
+               player की तरफ आएगा
+            */
+
+            obj.lane=
+            playerLane;
+
+            obj.y+=
+            (playerY-obj.y)*
+            .035;
+        }
+    }
+}
+
+
+function updateMagnetUI(){
+
+    let status=
+    document.getElementById(
+        "magnetStatus"
+    );
+
+    let bar=
+    document.getElementById(
+        "magnetBar"
+    );
+
+    let fill=
+    document.getElementById(
+        "magnetFill"
+    );
+
+
+    if(
+        magnetActive
+    ){
+
+        status.textContent=
+        "ON";
+
+        bar.style.display=
+        "block";
+
+        fill.style.width=
+        (
+            magnetTime/
+            magnetDuration*
+            100
+        )+
+        "%";
+
+    }
+    else{
+
+        status.textContent=
+        "OFF";
+
+        bar.style.display=
+        "none";
+    }
+}
+
+
+/* =================================================
+   MAGNET POPUP
+================================================= */
+
+function showMagnetPopup(){
+
+    let popup=
+    document.getElementById(
+        "magnetPopup"
+    );
+
+    popup.classList.remove(
+        "magnetAnimation"
+    );
+
+    void popup.offsetWidth;
+
+    popup.classList.add(
+        "magnetAnimation"
+    );
+}
+
+
+/* =================================================
+   COLLECTION
+================================================= */
+
+function checkCollection(){
+
+    let playerY=
+    H-120;
+
+
+    for(
+        let obj of objects
+    ){
+
+        /*
+          Magnet pickup:
+          अगर magnet Thar के पास है
+        */
+
+        if(
+            obj.type==="magnet"
+        ){
+
+            if(
+                obj.lane===
+                playerLane &&
+                Math.abs(
+                    obj.y-playerY
+                )<90
+            ){
+
+                activateMagnet();
+
+                obj.y=
+                -600-
+                Math.random()*500;
+
+                obj.lane=
+                Math.floor(
+                    Math.random()*3
+                );
+
+                continue;
+            }
+        }
+
+
+        /*
+          Coin / Diamond / Star
+        */
+
+        if(
+            obj.lane!==
+            playerLane
+        )
+            continue;
+
+
+        let distance=
+        Math.abs(
+            obj.y-playerY
+        );
+
+
+        if(
+            distance<90
+        ){
+
+            if(
+                obj.type==="coin"
+            ){
+
+                coins++;
+
+                showCoinPopup();
+
+                obj.y=
+                -200-
+                Math.random()*500;
+
+                obj.lane=
+                Math.floor(
+                    Math.random()*3
+                );
+
+                beep(
+                    850,
+                    .08
+                );
+            }
+
+
+            if(
+                obj.type==="diamond"
+            ){
+
+                diamonds++;
+
+                obj.y=
+                -400-
+                Math.random()*500;
+
+                beep(
+                    1200,
+                    .08
+                );
+            }
+
+
+            if(
+                obj.type==="star"
+            ){
+
+                stars++;
+
+                obj.y=
+                -400-
+                Math.random()*500;
+
+                beep(
+                    1500,
+                    .08
+                );
+            }
+        }
+    }
+}
+
+
+/* =================================================
+   COIN POPUP
+================================================= */
+
+function showCoinPopup(){
+
+    let popup=
+    document.getElementById(
+        "coinPopup"
+    );
+
+    popup.classList.remove(
+        "coinAnimation"
+    );
+
+    void popup.offsetWidth;
+
+    popup.classList.add(
+        "coinAnimation"
+    );
+}
+
+
+/* =================================================
+   PARTICLES
+================================================= */
+
+function updateParticles(){
+
+    for(
+        let i=
+        particles.length-1;
+
+        i>=0;
+
+        i--
+    ){
+
+        let p=
+        particles[i];
+
+        p.x+=p.vx;
+
+        p.y+=p.vy;
+
+        p.life-=.035;
+
+        if(
+            p.life<=0
+        ){
+
+            particles.splice(
+                i,
+                1
+            );
+        }
+    }
+}
+
+
+function drawParticles(){
+
+    for(
+        let p of particles
+    ){
+
+        ctx.save();
+
+        ctx.globalAlpha=
+        p.life;
+
+        ctx.fillStyle=
+        "#ffd700";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            3,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        ctx.restore();
+    }
+}
+
+
+/* =================================================
+   TRAFFIC COLLISION
+================================================= */
+
+function checkTrafficCollision(){
+
+    let playerY=
+    H-120;
+
+
+    for(
+        let i=
+        traffic.length-1;
+
+        i>=0;
+
+        i--
+    ){
+
+        let car=
+        traffic[i];
+
+
+        if(
+            car.lane!==
+            playerLane
+        ){
+
+            continue;
+        }
+
+
+        let distance=
+        Math.abs(
+            car.y-playerY
+        );
+
+
+        if(
+            distance<65 &&
+            !car.hit
+        ){
+
+            car.hit=true;
+
+            hits++;
+
+            beep(
+                120,
+                .25,
+                "sawtooth"
+            );
+
+            traffic.splice(
+                i,
+                1
+            );
+
+            updateHitDisplay();
+
+
+            if(
+                hits>=maxHits
+            ){
+
+                gameOver();
+            }
+
+            return;
+        }
+    }
+}
+
+
+/* =================================================
+   HIT DISPLAY
+================================================= */
+
+function updateHitDisplay(){
+
+    document
+    .getElementById(
+        "hits"
+    )
+    .textContent=
+    hits+
+    " / "+
+    maxHits;
+}
+
+
+/* =================================================
+   GAME OVER
+================================================= */
+
+function gameOver(){
+
+    running=false;
+
+    nitroActive=false;
+
+    magnetActive=false;
+
+    updateMagnetUI();
+
+    document
+    .getElementById(
+        "gameOver"
+    )
+    .style.display=
+    "block";
+
+    document
+    .getElementById(
+        "restart"
+    )
+    .style.display=
+    "block";
+
+    beep(
+        100,
+        .5,
+        "sawtooth"
+    );
+}
+
+
+/* =================================================
+   NITRO UPDATE
+================================================= */
+
+function updateNitro(delta){
+
+    if(
+        nitroActive
+    ){
+
+        nitroPower-=
+        delta*.035;
+
+        if(
+            nitroPower<=0
+        ){
+
+            nitroPower=0;
+
+            nitroActive=false;
+        }
+
+    }
+    else{
+
+        nitroPower+=
+        delta*.007;
+
+        if(
+            nitroPower>100
+        ){
+
+            nitroPower=100;
+        }
+    }
+
+
+    document
+    .getElementById(
+        "nitroFill"
+    )
+    .style.width=
+    nitroPower+
+    "%";
+}
+
+
+/* =================================================
+   GARAGE
+================================================= */
+
+document
+.getElementById("garage")
+.onclick=function(){
+
+    document
+    .getElementById(
+        "garagePanel"
+    )
+    .style.display=
+    "block";
+
+    document
+    .getElementById(
+        "garageCoins"
+    )
+    .textContent=
+    coins;
+};
+
+
+document
+.getElementById("closeGarage")
+.onclick=function(){
+
+    document
+    .getElementById(
+        "garagePanel"
+    )
+    .style.display=
+    "none";
+};
+
+
+document
+.getElementById("car1")
+.onclick=function(){
+
+    currentCar=0;
+
+    beep(
+        700,
+        .1
+    );
+};
+
+
+document
+.getElementById("car2")
+.onclick=function(){
+
+    if(
+        coins>=20
+    ){
+
+        coins-=20;
+
+        currentCar=1;
+
+        beep(
+            900,
+            .1
+        );
+
+    }
+    else{
+
+        alert(
+            "Blue Thar ke liye 20 Coins chahiye!"
+        );
+    }
+};
+
+
+document
+.getElementById("car3")
+.onclick=function(){
+
+    if(
+        coins>=50
+    ){
+
+        coins-=50;
+
+        currentCar=2;
+
+        beep(
+            1000,
+            .1
+        );
+
+    }
+    else{
+
+        alert(
+            "Black Thar ke liye 50 Coins chahiye!"
+        );
+    }
+};
+
+
+/* =================================================
+   BUTTONS
+================================================= */
+
+document
+.getElementById("horn")
+.onclick=horn;
+
+document
+.getElementById("light")
+.onclick=toggleLight;
+
+document
+.getElementById("nitro")
+.onclick=nitro;
+
+
+/* =================================================
+   GAME LOOP
+================================================= */
+
+function gameLoop(time){
+
+    if(!running)
+        return;
+
+
+    let delta=
+    time-lastTime;
+
+    lastTime=time;
+
+
+    if(
+        delta>50
+    ){
+
+        delta=50;
+    }
+
+
+    roadOffset+=
+    delta*.20;
+
+
+    score+=
+    delta*.01;
+
+
+    drawRoad();
+
+
+    updateTraffic(
+        delta
+    );
+
+
+    updateObjects(
+        delta
+    );
+
+
+    updateMagnet(
+        delta
+    );
+
+
+    updateParticles();
+
+
+    updateNitro(
+        delta
+    );
+
+
+    for(
+        let obj of objects
+    ){
+
+        drawObject(
+            obj,
+            delta
+        );
+    }
+
+
+    for(
+        let car of traffic
+    ){
+
+        drawTrafficCar(
+            car
+        );
+    }
+
+
+    checkTrafficCollision();
+
+
+    checkCollection();
+
+
+    drawParticles();
+
+
+    drawThar();
+
+
+    document
+    .getElementById(
+        "score"
+    )
+    .textContent=
+    Math.floor(score);
+
+
+    document
+    .getElementById(
+        "coins"
+    )
+    .textContent=
+    coins;
+
+
+    document
+    .getElementById(
+        "diamonds"
+    )
+    .textContent=
+    diamonds;
+
+
+    document
+    .getElementById(
+        "stars"
+    )
+    .textContent=
+    stars;
+
+
+    if(running){
+
+        requestAnimationFrame(
+            gameLoop
+        );
+    }
+}
+
+
+/* =================================================
+   INITIAL SCREEN
+================================================= */
+
+drawRoad();
+
+drawThar();
+
+</script>
+
+</body>
+</html>
